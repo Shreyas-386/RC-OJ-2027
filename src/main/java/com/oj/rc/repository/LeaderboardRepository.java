@@ -1,0 +1,12 @@
+package com.oj.rc.repository;
+
+import com.oj.rc.entity.Leaderboard;
+import java.util.List;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface LeaderboardRepository extends JpaRepository<Leaderboard, Integer> {
+
+    // The caller passes the ranking order, see ResultService
+    List<Leaderboard> findByEventIdAndJunior(Integer eventId, boolean junior, Sort sort);
+}
